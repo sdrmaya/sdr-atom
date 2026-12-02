@@ -1,0 +1,112 @@
+# Denenmiş tarifler ve tuzaklar
+
+Bu dosya efekt atlasının yanında durur. Atlas bir efektin hangi ayarlara sahip olduğunu söyler; bu dosya hangi ayarların birlikte ne verdiğini söyler. Yalnızca gerçekten denenmiş şeyler yazılır; her tarifin altında nerede denendiği var. Yeni tarif `ae_recipes` aracıyla (`add`) eklenir.
+
+## Cam kırılma + büyüteç (şerit ve panellerin altındaki akışı kırmak)
+
+Denendi: OPET Carya, AE 2026, 29 Kasım 2026.
+
+Katman yığını (üstten alta):
+1. `KENAR_<öğe>`: öğenin kendisi, blend **Add** (koyu haleli PNG'de **Screen**, aşağıya bak), opaklık %80.
+2. `MATTE_<öğe>`: öğenin kendisi, yalnızca alfa matı (kapalı katman, AE 2023+ track matte herhangi sırada olabilir).
+3. `CAM_<öğe>`: arka plan (akış) kopyası, `setTrackMatte(MATTE, TrackMatteType.ALPHA)`. Efektler:
+   - **CC Glass**: Bump Map = `MAP_<öğe>` (`CC Glass-0002`), Softness 60 (`-0004`), Height 30 (`-0005`), Displacement 30 (`-0006`), Light 45 (`-0009`), Specular 90 (`-0019`).
+   - **Transform** (`ADBE Geometry2`): Anchor (`-0001`) ve Position (`-0002`) = öğenin merkezi, Scale (`-0003`, `-0004`) = **fake magnify**. Şeritlerde 118, dev logoda 130.
+   - **Fast Box Blur** (`ADBE Box Blur2`): yarıçap 2.
+4. `MAP_<öğe>` (kapalı ön-comp): siyah zemin + öğe **Fill** beyaz + üstte Box Blur 60–90 (ayar katmanı, Repeat Edge Pixels).
+
+Tuzaklar:
+- CC Glass Displacement 100+ / Height 40+ ince şeritlerde parçacıkları dikey çizgiye uzatır. Kırılmayı Transform büyütmesiyle yap.
+- Tam duvar boyunda (29700 px) 14 CAM katmanı tam çözünürlükte çok ağır (kırpılmış 4800 px kare ~70 sn). Tek öğelik test comp'u 6 kareyi 2,5 sn'de verdi. Final için CAM katmanlarına öğe kutusu kadar maske koy.
+- Öğe büyüyüp küçülürken (ölçek ifadesi) KENAR, MATTE ve MAP içindeki öğe aynı ifadeye bağlanmalı; CAM'in Transform merkezi öğenin merkezinde kalmalı.
+
+## Koyu (lacivert) haleli PNG'ler: Screen + Extract
+
+Denendi: OPET Carya cam O (`L05_Oblique_Neon_Blue_Glass_Swoosh`), 29 Kasım 2026. PSD'de Screen modunda duran öğelerin alfası çevresindeki koyu haleyi de kapsar; Add'de ve kırılma matında hale "lacivert bulut" olarak görünür.
+- KENAR katmanı **Screen** (`BlendingMode.SCREEN`).
+- KENAR, MATTE ve MAP içindeki öğeye en üste **Extract** (`ADBE Extract`): Channel 1 = Luminance (`-0002`), Black Point 30 (`-0003`), Black Softness 50 (`-0005`). MATTE ve MAP'teki değerleri KENAR'dakine ifadeyle bağla.
+- Screen Add'den sönük; opaklığı ~%8 artır.
+- Bir PNG'de koyu hale var mı: alfası > 0,5 olan piksellerin parlaklığı < 45 olanların oranı (%10'dan fazlaysa uygula).
+
+## Dev cam logo (vektörden, kadrajı taşan arka plan)
+
+Denendi: OPET dev cam logosu, orta ekran 24 m, 30 Kasım 2026. PSD'deki cam logo PNG'si (1223 px) 22 m'ye büyüyünce bulanıklaşıyor; vektör harflerden kur.
+- Harfler: `opet_logo_harfler.json` → shape layer, her harf ayrı grup, Fill Rule 2 (Even-Odd). Köşe noktaları doğrudan ölçeklenir (katman ölçeği 100 kalır, çizgi kalınlıkları pikselde kalır).
+- Ön-comp katmanları (alttan üste): `MAP` (kapalı), `CAM` (arka plan kopyası, CC Glass Softness 40 / Height 35 / Displacement 40, Transform fake magnify 130, Box Blur 2, mat = MATTE), `MATTE` (beyaz harfler, kapalı), `GOVDE` (mavi dolgu, opaklık 30), `BEVEL` (siyah dolgu + Bevel Alpha `ADBE Bevel Alpha`: kalınlık 70, ışık açısı −50, renk açık mavi, şiddet 0,8; **Screen**), `KENAR` (çizgi 12 px, mavi-camgöbeği + Glow `ADBE Glo2`: yarıçap 140, şiddet 1,3; **Screen**), `IC_ISIK` (çizgi 90 px + Gaussian Blur 45, harf matıyla içeride, Screen, %70).
+- Logo duvar genişliğine yakın (~22 m), 4 m yükseklik üstünü ve altını kırpar (kadrajlı kullanım). Sahnede arka plan olarak opaklık %65.
+- Kırılma karşılaştırması tek öğelik test comp'unda hold keyframe'lerle tek render'da: her kare farklı ayar (BG, yalnız kırılma, magnify 100/115/130/145).
+
+## Harf harf giriş/çıkış: harfler birbirinden bağımsız (Expression Selector)
+
+Denendi: OPET kimlik yazıları, 30 Kasım 2026. Range Selector + Ramp Up harfleri birbirine bağlı bir dalga gibi taşır; kullanıcı "tek tek harfler yerinden çıksın" dedi. Çözüm: GIRIS ve CIKIS animatörlerinde Range Selector yerine **Expression Selector** (`ADBE Text Expressible Selector`, tutar: `ADBE Text Expressible Amount`):
+
+```
+// GIRIS: T0 başlangıç, SPAN toplam süre, DUR harf başına süre
+var T0=2,SPAN=4,DUR=1.2;var n=Math.max(1,textTotal);var d=(n>1)?(SPAN-DUR)/(n-1):0;
+var p=(time-(T0+(textIndex-1)*d))/DUR;p=Math.min(1,Math.max(0,p));
+var e=1-Math.pow(1-p,3);var v=100*(1-e);[v,v,v]
+// CIKIS: aynı, son satır: var e=p*p;var v=100*e;[v,v,v]
+```
+- Animatör değerleri başlangıç/bitiş hâlidir: GIRIS Position (0, +0,5 m) + Opacity 0; CIKIS Position (0, −0,3 m) + Opacity 0. Sola kayan varyant: x ±0,8 m.
+- Animatöre özellik eklemek: `animator.property("ADBE Text Animator Properties").addProperty("ADBE Text Position 3D")` / `"ADBE Text Opacity"`. Ekledikten sonra animatörü adıyla yeniden bul.
+- OPET kararı: 16 harflik satır 2–6 sn'de (2 kat yavaş), alt satır ("aralık 2026") 4,5–7,5 sn'de aynı modda; slam kaldırıldı. Logo harfleri ayrı shape layer'larda keyframe ile (harf başına 1 sn, 0,5 sn arayla).
+- Nefes: üçüncü animatör, Expression Selector, Position y −0,036 m + Scale %104, periyot 6 sn (60'ın böleni).
+
+## Keyframe zamanlarını esnetmek (2 kat / 3 kat yavaşlatma)
+
+- Keyframe taşınamaz: değer, interpolasyon ve `keyIn/OutTemporalEase` okunur, keyler silinir, yeni zamanlarda `setValueAtTime` ile kurulur.
+- Süre k kat uzarsa `KeyframeEase` hızını (speed) k'ya böl, etkiyi (influence) koru; eğri aynı kalır.
+- İfadeli özelliklerin ham değeri: `prop.valueAtTime(t, true)` (preExpression).
+
+## Plazma geçişleri: tek kontrol null'ı (Mr Horse / Animation Composer davranışı ifadeyle)
+
+Denendi: OPET Carya, 30 Kasım 2026. Animation Composer presetleri yerine `BUYUME_KONTROL` null'ında grup başına iki slider ifadesi (`<GRUP>_olcek`, `<GRUP>_opak`); öğelerin Scale/Opacity'si bunlarla çarpılır, loop kırılmaz.
+
+```
+var E=21,D=22,T=effect("gecis_sn")(1),G=effect("surekli_olcek (%)")(1),Z=effect("cikis_olcek (%)")(1);
+var tp=((time-E)%60+60)%60;var s=100;
+if(tp<=D){if(tp<T){var u=tp/T,c1=1.70158,c3=c1+1;s=50+50*(1+c3*Math.pow(u-1,3)+c1*Math.pow(u-1,2));}   // %50'den overshoot, bounce yok
+ else if(tp<D-T){s=100+G*(tp-T)/Math.max(0.001,D-2*T);}                                                 // sürekli büyüme (%4)
+ else{var u=(tp-(D-T))/T,s0=100+G,dip=(u<0.35)?Math.sin(Math.PI*u/0.35):0;s=s0*(1-0.05*dip)*Math.pow(Z/s0,u*u);}} // geri çekilip %5000'e
+s
+// opaklık: girişte 0→100 (T), çıkışta 100→0 (T)
+```
+- E = giriş anı, D = görünür süre, T = 3 sn. Gelen grup gidenden 1 sn sonra başlar (paralel geçiş). "Üst üste binmesin" denirse gelen, gidenin opaklığı %10'a indiğinde (çıkışın 0,9T'si) başlar.
+- Anchor öğenin merkezinde (kullanıcı kararı). Kenardan sabitlemek de mümkün: anchor'ı öğenin bir kenarına al, konumu `pos += (yeniAnchor − eskiAnchor) × ölçek` ile telafi et; büyüme o kenardan öteye geçmez.
+- Ortadaki tek öğeler (cam O, dev logo, hale) için ayrı slider'larla doğrusal opaklık keyleri.
+
+## Render: parça kuralları ve "Undo group mismatch"
+
+- `renderQueue.render()` bir undo grubunun içinde çalışınca ve köprü yanıtı beklerken zaman aşımına düşünce AE "Undo group mismatch, will attempt to fix" uyarısını sürekli yeniden açıp kilitlenebilir; OK işe yaramayabilir, AE'yi zorla kapatmak gerekir. **Render'ı `ae_render` aracıyla yap** (undo grubu yok, arka planda çalışır, `ae_render_status` ile izlenir).
+- `ae_run_jsx` içinde render edilecekse çağrı 100 sn'yi geçmeyecek kadar kısa parça seç; ağır geçişlerde (dev ölçekli zoom) 2–3 sn.
+- Bir çağrıda tek RQ ögesi. Diğer QUEUED ögeleri `render=false` yap.
+- Tek kare TIFF: şablon "TIFF Sequence with Alpha", dosya adı `ad_[#####].tif`. (Kurulu şablonlarda "PNG Sequence" yok.)
+- Render önbelleği: değişmeyen aralıkları yeniden render etmek çok daha hızlı biter (aynı kareler önbellekten).
+
+## Deep Glow 2 (`PEDG2`)
+
+Denendi: AE 2024 (lisanslı) ve AE 2026 (lisanssız görünüyor).
+- Radius `PEDG2-0017` = 0,45 m × px/m; Exposure `PEDG2-0018` = 0,22; Threshold `PEDG2-0020` = 45; Threshold Smooth `PEDG2-0021` = 30. Threshold 0'da koyu zemin de parlar.
+- Arka plan (akış) glowsuz kalır; glow yalnız öndeki ögelere (KENAR katmanları ya da ön-comp). CAM katmanına uygulama.
+- Ekranlara bölmeden önce tüm duvar comp'unda uygula; yoksa ekran sınırında kesilir.
+
+## Işık süpürmesi (CC Light Sweep)
+
+- Parametreler: `-0001` Center, `-0002` Direction, `-0003` Shape (1..3), `-0004` Width, `-0005` Sweep Intensity, `-0006` Edge Intensity, `-0007` Edge Thickness, `-0008` Light Color, `-0009` Reception.
+- Çok yavaş: 90 m'lik duvarı 20 sn'de geçer. Kontrol null'ının x konumu; her katmanda Center = `fromComp(n.toComp(n.anchorPoint))`. Ön-comp içindeki katmanda: `comp("ANA").layer("KONTROL")` ile oku, ön-comp kaymasını çıkar, sonra fromComp.
+- Ölçeği 0 olan katmanda fromComp hata verir; `if(|scale|<0.5){value}` koruması koy.
+
+## Komut dosyası tuzakları (ExtendScript / ES3)
+
+- Efekt ya da katman ekleyince daha önce tutulan referanslar geçersiz olur ("Object is invalid"). Eklemeden sonra adıyla yeniden bul.
+- Katman seçen parametreler (Bump Map vb.) index ile ayarlanır, ama sonra katman sırası değişse de aynı katmanı izler.
+- Açılır liste seçeneklerinin adları okunamaz; değer 1'den başlayan sıra numarası.
+- Pencere açan efektler: Apply Color LUT, Numbers, Basic/Path Text, Cineware, Mocha AE. Otomatik ekleme.
+- `JSON` yok: okumak için `eval("(" + metin + ")")`.
+- Değerleri stringe çevirirken "invalid numeric result" hatası: `try` + `Math.round` + `isFinite`.
+- `comp.saveFrameToPng` büyük comp viewer'da açıkken boş dönebilir; başka bir comp aç.
+- Text layer'ın çerçevesi: `sourceRectAtTime(t,false)` + anchor/konum/ölçekle comp koordinatına çevir.
+
+## Ölçek kuralı (LED işleri)
+
+Piksel değil metre başına piksel düşün. Yarıçap, blur, kayma gibi ayarları metre cinsinden belirle ve px/m ile çarp.
