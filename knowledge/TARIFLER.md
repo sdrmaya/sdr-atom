@@ -128,3 +128,6 @@ Script her özelliği aktif gösterir ama **gizli bir özelliğe `setValue` hata
 - **Classic 3D (`ADBE Advanced 3d`)** gizli: Shadow Color, Appears in Reflections, Reflection ×3, Transparency ×2, IOR; **bütün extrude/bevel ayarları** (Classic 3D extrude etmez).
 - **Cinema 4D (`ADBE Ernst`)** gizli: Light Transmission, Shadow Color, Transparency ×2, IOR; Bevel Direction.
 - Gizli özelliğe yazan script yarıda kalır ve o ana kadar yapılanlar comp'ta kalır → önce bu taramayı yap ya da her `setValue`'yu `try` ile sar.
+- **Advanced 3D'de katman motion blur yok:** `layer.motionBlur = true` → "Motion blur is not supported by the current composition renderer". Yavaş harekette gerek yok; gerekiyorsa CC Force Motion Blur / Pixel Motion Blur ile 2D'de.
+- **3D↔2D geçiş tuzağı:** `threeDLayer = false` yapıp geri açmak X/Y Rotation keyframe'lerini (ve değerlerini) siler; extrude/materyal kalır. Test için katmanı kapatmak yerine **duplicate** al.
+- Koç 100 test render: 4K comp Half (1920×1080), 8 sn, 50 fps, H.264 → 10 sn'de bitti (M-serisi Mac Studio).
