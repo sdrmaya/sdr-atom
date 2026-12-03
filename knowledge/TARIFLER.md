@@ -114,3 +114,17 @@ Piksel değil metre başına piksel düşün. Yarıçap, blur, kayma gibi ayarla
 ## Geçici comp temizliği (tarama/test script'leri)
 - `comp.remove()` comp'u siler ama `addSolid()` ve `addNull()` ile oluşan **solid/null kaynakları projede kalır** (Solids klasöründe, `usedIn.length === 0`). Geçici iş bitince oluşturduğun öğelerin `id`'lerini tut ve onları da `remove()` et; `app.project.numItems` önce/sonra aynı olmalı.
 - Renderer adı tuzağı için bkz. `knowledge/3d/3D_ATLAS.md` §1 (`ADBE Advanced 3d` 26.5 release'te Classic 3D'dir).
+
+## PNG logodan 3D extrude (vektör yoksa)
+Denendi: Koç 100 logosu, AE 26.5, 3 Aralık 2026 (4K comp, Advanced 3D = `ADBE Calder`).
+- Tek renkli PNG → `tools/png_to_shape_trace.py` (potracer, `pip install potracer`): alfa > 128, **`potrace.Bitmap(~alfa)`** (ters vermezsen arka planı şekil sanar). 2233 px logoda 11 path / 255 nokta, PNG ile fark %0,3.
+- Path'leri tek grupta `Shape` (vertices/inTangents/outTangents, merkeze göre kaydırılmış) olarak kur, Fill Rule 2 (Even-Odd).
+- **Extrude delik tuzağı:** 2D'de Even-Odd doğru görünür ama Advanced 3D extrude'u bazı iç içe delikleri doldurur (koç kıvrımları). Çözüm: gruba Fill'in üstüne **Merge Paths** (`ADBE Vector Filter - Merge`), Mode = 5 (Exclude Intersections).
+- Ayarlar: Extrusion 140, Bevel Style 4 (Convex), Bevel Depth 10; Diffuse 85, Specular 60, Shininess 65, Metal 0; Environment light %70 + Parallel anahtar ışık %85; Y dönüşü −28→28° (8 sn, ease 60).
+
+## Renderer'ın gizlediği özellikleri script'ten bulmak
+Script her özelliği aktif gösterir ama **gizli bir özelliğe `setValue` hata verir** ("property or a parent property is hidden"). `try { p.setValue(p.value) }` ile her renderer'da tara. AE 26.5 sonucu (shape layer, 3D):
+- **Advanced 3D (`ADBE Calder`)** gizli: Light Transmission, Appears in Reflections, Reflection Intensity/Sharpness/Rolloff, Transparency, Transparency Rolloff, Index of Refraction; Bevel Direction.
+- **Classic 3D (`ADBE Advanced 3d`)** gizli: Shadow Color, Appears in Reflections, Reflection ×3, Transparency ×2, IOR; **bütün extrude/bevel ayarları** (Classic 3D extrude etmez).
+- **Cinema 4D (`ADBE Ernst`)** gizli: Light Transmission, Shadow Color, Transparency ×2, IOR; Bevel Direction.
+- Gizli özelliğe yazan script yarıda kalır ve o ana kadar yapılanlar comp'ta kalır → önce bu taramayı yap ya da her `setValue`'yu `try` ile sar.
