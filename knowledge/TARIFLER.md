@@ -110,3 +110,7 @@ Denendi: AE 2024 (lisanslı) ve AE 2026 (lisanssız görünüyor).
 ## Ölçek kuralı (LED işleri)
 
 Piksel değil metre başına piksel düşün. Yarıçap, blur, kayma gibi ayarları metre cinsinden belirle ve px/m ile çarp.
+
+## Geçici comp temizliği (tarama/test script'leri)
+- `comp.remove()` comp'u siler ama `addSolid()` ve `addNull()` ile oluşan **solid/null kaynakları projede kalır** (Solids klasöründe, `usedIn.length === 0`). Geçici iş bitince oluşturduğun öğelerin `id`'lerini tut ve onları da `remove()` et; `app.project.numItems` önce/sonra aynı olmalı.
+- Renderer adı tuzağı için bkz. `knowledge/3d/3D_ATLAS.md` §1 (`ADBE Advanced 3d` 26.5 release'te Classic 3D'dir).
