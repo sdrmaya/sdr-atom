@@ -131,3 +131,11 @@ Script her özelliği aktif gösterir ama **gizli bir özelliğe `setValue` hata
 - **Advanced 3D'de katman motion blur yok:** `layer.motionBlur = true` → "Motion blur is not supported by the current composition renderer". Yavaş harekette gerek yok; gerekiyorsa CC Force Motion Blur / Pixel Motion Blur ile 2D'de.
 - **3D↔2D geçiş tuzağı:** `threeDLayer = false` yapıp geri açmak X/Y Rotation keyframe'lerini (ve değerlerini) siler; extrude/materyal kalır. Test için katmanı kapatmak yerine **duplicate** al.
 - Koç 100 test render: 4K comp Half (1920×1080), 8 sn, 50 fps, H.264 → 10 sn'de bitti (M-serisi Mac Studio).
+
+## HDRI yokken metal yansıması: yapay stüdyo ortamı (Environment Light Source)
+Denendi: Koç 100, AE 26.5, 3 Aralık 2026.
+- Metal (Metal 100) yüzey Advanced 3D'de yansıtacak ortam yoksa koyu/donuk görünür (altın bronza, krom antrasite döner).
+- `STUDIO_ENV` comp'u (4096×2048, 2:1): koyu dikey gradyan + beyaz/sıcak/soğuk solid "softbox"lar (Gaussian 30–40).
+- Comp'a katman olarak ekle, `enabled = false`, sonra **`envLight.lightSource = comp.layer("ENV_KAYNAK")`** (özellik listesinde görünmez ama script'te çalışır).
+- Altın: Fill [1, 0.76, 0.36], Diffuse 75, Specular 95, Shininess 85, Metal 100, env %90. Krom: Fill [0.85, 0.87, 0.9], Diffuse 40, Specular 100, Shininess 95, Metal 100, env %90.
+- `TextDocument.allCaps` salt okunur (setValue hatası).
