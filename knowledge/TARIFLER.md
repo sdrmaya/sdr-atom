@@ -139,3 +139,4 @@ Denendi: Koç 100, AE 26.5, 3 Aralık 2026.
 - Comp'a katman olarak ekle, `enabled = false`, sonra **`envLight.lightSource = comp.layer("ENV_KAYNAK")`** (özellik listesinde görünmez ama script'te çalışır).
 - Altın: Fill [1, 0.76, 0.36], Diffuse 75, Specular 95, Shininess 85, Metal 100, env %90. Krom: Fill [0.85, 0.87, 0.9], Diffuse 40, Specular 100, Shininess 95, Metal 100, env %90.
 - `TextDocument.allCaps` salt okunur (setValue hatası).
+- **Gerçek HDRI (Poly Haven `studio_small_09_4k.hdr`, CC0):** `importFile` → comp'a katman, `enabled=false`, `envLight.lightSource = layer`. 8 bpc projede de çalışır. Denge: HDRI tek başına aydınlatır → env %70–80, Parallel anahtar %55, kenar %55; metal düz ön yüzler tekdüze görünürse **env light'ı Y'de döndür** (−40→50°, 8 sn) → parlamalar yüzeyde gezer.
