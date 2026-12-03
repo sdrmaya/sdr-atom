@@ -1,0 +1,3305 @@
+{
+ "aeVersion": "26.5x89",
+ "renderers": {
+  "ADBE Advanced 3d": "Classic 3D (AE 26.5 release adı; Beta 2024+ adlandırmasında bu ad Advanced 3D demek)",
+  "ADBE Calder": "Advanced 3D (26.5 release)",
+  "ADBE Ernst": "Cinema 4D (26.5 release)"
+ },
+ "newCompDefaultRenderer": "ADBE Advanced 3d",
+ "note": "Script tüm özellikleri her renderer için aktif gösterir; hangi renderer neyi kullanır bilgisi 3D_ATLAS.md'de.",
+ "layerFlags": {
+  "solid3D": {
+   "threeDLayer": "true",
+   "threeDPerChar": "false",
+   "autoOrient": "4212",
+   "motionBlur": "false",
+   "castsShadows": "[object Property]",
+   "acceptsShadows": "[object Property]",
+   "acceptsLights": "[object Property]"
+  },
+  "text3D": {
+   "threeDLayer": "true",
+   "threeDPerChar": "false",
+   "autoOrient": "4212",
+   "motionBlur": "false",
+   "castsShadows": "[object Property]",
+   "acceptsShadows": "[object Property]",
+   "acceptsLights": "[object Property]"
+  },
+  "shape3D": {
+   "threeDLayer": "true",
+   "threeDPerChar": "false",
+   "autoOrient": "4212",
+   "motionBlur": "false",
+   "castsShadows": "[object Property]",
+   "acceptsShadows": "[object Property]",
+   "acceptsLights": "[object Property]"
+  },
+  "camera": {
+   "autoOrient": "4214"
+  },
+  "nullLayer3D": {
+   "threeDLayer": "true",
+   "threeDPerChar": "false",
+   "autoOrient": "4212",
+   "motionBlur": "false",
+   "castsShadows": "[object Property]",
+   "acceptsShadows": "[object Property]",
+   "acceptsLights": "[object Property]"
+  },
+  "light_PARALLEL": {
+   "autoOrient": "4214",
+   "castsShadows": "[object Property]"
+  },
+  "light_SPOT": {
+   "autoOrient": "4214",
+   "castsShadows": "[object Property]"
+  },
+  "light_POINT": {
+   "autoOrient": "4214",
+   "castsShadows": "[object Property]"
+  },
+  "light_AMBIENT": {
+   "autoOrient": "4214",
+   "castsShadows": "[object Property]"
+  },
+  "light_ENVIRONMENT": {
+   "autoOrient": "4214",
+   "castsShadows": "[object Property]"
+  }
+ },
+ "layers": {
+  "solid3D": [
+   {
+    "path": "Time Remap",
+    "matchName": "ADBE Time Remapping",
+    "valueType": "OneD",
+    "value": 0,
+    "min": 0,
+    "max": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Motion Trackers",
+    "matchName": "ADBE MTrackers"
+   },
+   {
+    "path": "Transform",
+    "matchName": "ADBE Transform Group"
+   },
+   {
+    "path": "Transform > Anchor Point",
+    "matchName": "ADBE Anchor Point",
+    "valueType": "ThreeD_SPATIAL",
+    "value": [
+     250,
+     250,
+     0
+    ],
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > Position",
+    "matchName": "ADBE Position",
+    "valueType": "ThreeD_SPATIAL",
+    "value": [
+     960,
+     540,
+     0
+    ],
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > X Position",
+    "matchName": "ADBE Position_0",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Y Position",
+    "matchName": "ADBE Position_1",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Z Position",
+    "matchName": "ADBE Position_2",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Scale",
+    "matchName": "ADBE Scale",
+    "valueType": "ThreeD",
+    "value": [
+     100,
+     100,
+     100
+    ],
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > Orientation",
+    "matchName": "ADBE Orientation",
+    "valueType": "ThreeD_SPATIAL",
+    "value": [
+     0,
+     0,
+     0
+    ],
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > X Rotation",
+    "matchName": "ADBE Rotate X",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > Y Rotation",
+    "matchName": "ADBE Rotate Y",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > Z Rotation",
+    "matchName": "ADBE Rotate Z",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > Opacity",
+    "matchName": "ADBE Opacity",
+    "valueType": "OneD",
+    "value": 100,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > Appears in Reflections",
+    "matchName": "ADBE Envir Appear in Reflect",
+    "valueType": "OneD",
+    "value": 1,
+    "anim": false,
+    "expr": false
+   },
+   {
+    "path": "Geometry Options",
+    "matchName": "ADBE Plane Options Group"
+   },
+   {
+    "path": "Geometry Options > Curvature",
+    "matchName": "ADBE Plane Curvature",
+    "valueType": "OneD",
+    "value": 0,
+    "min": -100,
+    "max": 100,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Geometry Options > Segments",
+    "matchName": "ADBE Plane Subdivision",
+    "valueType": "OneD",
+    "value": 4,
+    "min": 2,
+    "max": 256,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Geometry Options",
+    "matchName": "ADBE Extrsn Options Group"
+   },
+   {
+    "path": "Geometry Options > Bevel Style",
+    "matchName": "ADBE Bevel Styles",
+    "valueType": "OneD",
+    "value": 1,
+    "min": 1,
+    "max": 4,
+    "anim": false,
+    "expr": false
+   },
+   {
+    "path": "Geometry Options > Bevel Direction",
+    "matchName": "ADBE Bevel Direction",
+    "valueType": "OneD",
+    "value": 1,
+    "min": 1,
+    "max": 2,
+    "anim": false,
+    "expr": false
+   },
+   {
+    "path": "Geometry Options > Bevel Depth",
+    "matchName": "ADBE Bevel Depth",
+    "valueType": "OneD",
+    "value": 2,
+    "min": 0,
+    "max": 1000,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Geometry Options > Hole Bevel Depth",
+    "matchName": "ADBE Hole Bevel Depth",
+    "valueType": "OneD",
+    "value": 100,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Geometry Options > Extrusion Depth",
+    "matchName": "ADBE Extrsn Depth",
+    "valueType": "OneD",
+    "value": 0,
+    "min": 0,
+    "max": 10000,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Material Options",
+    "matchName": "ADBE Material Options Group"
+   },
+   {
+    "path": "Material Options > Casts Shadows",
+    "matchName": "ADBE Casts Shadows",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": false,
+    "expr": false
+   },
+   {
+    "path": "Material Options > Light Transmission",
+    "matchName": "ADBE Light Transmission",
+    "valueType": "OneD",
+    "value": 0,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Material Options > Accepts Shadows",
+    "matchName": "ADBE Accepts Shadows",
+    "valueType": "OneD",
+    "value": 1,
+    "anim": false,
+    "expr": false
+   },
+   {
+    "path": "Material Options > Accepts Lights",
+    "matchName": "ADBE Accepts Lights",
+    "valueType": "OneD",
+    "value": 1,
+    "anim": false,
+    "expr": false
+   },
+   {
+    "path": "Material Options > Shadow Color",
+    "matchName": "ADBE Shadow Color",
+    "valueType": "COLOR",
+    "value": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "min": -3921568.62745098,
+    "max": 3921568.62745098,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Material Options > Appears in Reflections",
+    "matchName": "ADBE Appears in Reflections",
+    "valueType": "OneD",
+    "value": 1,
+    "anim": false,
+    "expr": false
+   },
+   {
+    "path": "Material Options > Ambient",
+    "matchName": "ADBE Ambient Coefficient",
+    "valueType": "OneD",
+    "value": 100,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Material Options > Diffuse",
+    "matchName": "ADBE Diffuse Coefficient",
+    "valueType": "OneD",
+    "value": 50,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Material Options > Specular Intensity",
+    "matchName": "ADBE Specular Coefficient",
+    "valueType": "OneD",
+    "value": 50,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Material Options > Specular Shininess",
+    "matchName": "ADBE Shininess Coefficient",
+    "valueType": "OneD",
+    "value": 5,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Material Options > Metal",
+    "matchName": "ADBE Metal Coefficient",
+    "valueType": "OneD",
+    "value": 100,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Material Options > Reflection Intensity",
+    "matchName": "ADBE Reflection Coefficient",
+    "valueType": "OneD",
+    "value": 0,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Material Options > Reflection Sharpness",
+    "matchName": "ADBE Glossiness Coefficient",
+    "valueType": "OneD",
+    "value": 100,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Material Options > Reflection Rolloff",
+    "matchName": "ADBE Fresnel Coefficient",
+    "valueType": "OneD",
+    "value": 0,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Material Options > Transparency",
+    "matchName": "ADBE Transparency Coefficient",
+    "valueType": "OneD",
+    "value": 0,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Material Options > Transparency Rolloff",
+    "matchName": "ADBE Transp Rolloff",
+    "valueType": "OneD",
+    "value": 0,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Material Options > Index of Refraction",
+    "matchName": "ADBE Index of Refraction",
+    "valueType": "OneD",
+    "value": 1,
+    "min": 1,
+    "max": 5,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Audio",
+    "matchName": "ADBE Audio Group"
+   },
+   {
+    "path": "Audio > Audio Levels",
+    "matchName": "ADBE Audio Levels",
+    "valueType": "TwoD",
+    "value": [
+     0,
+     0
+    ],
+    "min": -192,
+    "max": 24,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Data",
+    "matchName": "ADBE Data Group"
+   },
+   {
+    "path": "Essential Properties",
+    "matchName": "ADBE Layer Overrides"
+   },
+   {
+    "path": "Sets",
+    "matchName": "ADBE Layer Sets"
+   },
+   {
+    "path": "Replace Source",
+    "matchName": "ADBE Source Options Group"
+   },
+   {
+    "path": "Replace Source > Item Cache Entry",
+    "matchName": "ADBE Layer Source Alternate",
+    "valueType": "NO_VALUE",
+    "anim": true,
+    "expr": false
+   }
+  ],
+  "text3D": [
+   {
+    "path": "Text",
+    "matchName": "ADBE Text Properties"
+   },
+   {
+    "path": "Text > Source Text",
+    "matchName": "ADBE Text Document",
+    "valueType": "TEXT_DOCUMENT",
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Text > Path Options",
+    "matchName": "ADBE Text Path Options"
+   },
+   {
+    "path": "Text > Path Options > Path",
+    "matchName": "ADBE Text Path",
+    "valueType": "MASK_INDEX",
+    "value": 0,
+    "anim": false,
+    "expr": false
+   },
+   {
+    "path": "Text > Path Options > Reverse Path",
+    "matchName": "ADBE Text Reverse Path",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Text > Path Options > Perpendicular To Path",
+    "matchName": "ADBE Text Perpendicular To Path",
+    "valueType": "OneD",
+    "value": 1,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Text > Path Options > Force Alignment",
+    "matchName": "ADBE Text Force Align Path",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Text > Path Options > First Margin",
+    "matchName": "ADBE Text First Margin",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Text > Path Options > Last Margin",
+    "matchName": "ADBE Text Last Margin",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Text > More Options",
+    "matchName": "ADBE Text More Options"
+   },
+   {
+    "path": "Text > More Options > Anchor Point Grouping",
+    "matchName": "ADBE Text Anchor Point Option",
+    "valueType": "OneD",
+    "value": 1,
+    "min": 1,
+    "max": 4,
+    "anim": false,
+    "expr": false
+   },
+   {
+    "path": "Text > More Options > Grouping Alignment",
+    "matchName": "ADBE Text Anchor Point Align",
+    "valueType": "TwoD",
+    "value": [
+     0,
+     0
+    ],
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Text > More Options > Fill & Stroke",
+    "matchName": "ADBE Text Render Order",
+    "valueType": "OneD",
+    "value": 1,
+    "min": 1,
+    "max": 3,
+    "anim": false,
+    "expr": false
+   },
+   {
+    "path": "Text > More Options > Inter-Character Blending",
+    "matchName": "ADBE Text Character Blend Mode",
+    "valueType": "OneD",
+    "value": 1,
+    "min": 1,
+    "max": 29,
+    "anim": false,
+    "expr": false
+   },
+   {
+    "path": "Text > More Options > Variable Font Spacing",
+    "matchName": "ADBE Text Variable Font Spacing",
+    "valueType": "OneD",
+    "value": 1,
+    "min": 1,
+    "max": 3,
+    "anim": false,
+    "expr": false
+   },
+   {
+    "path": "Transform",
+    "matchName": "ADBE Transform Group"
+   },
+   {
+    "path": "Transform > Anchor Point",
+    "matchName": "ADBE Anchor Point",
+    "valueType": "ThreeD_SPATIAL",
+    "value": [
+     0,
+     0,
+     0
+    ],
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > Position",
+    "matchName": "ADBE Position",
+    "valueType": "ThreeD_SPATIAL",
+    "value": [
+     960,
+     540,
+     0
+    ],
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > X Position",
+    "matchName": "ADBE Position_0",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Y Position",
+    "matchName": "ADBE Position_1",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Z Position",
+    "matchName": "ADBE Position_2",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Scale",
+    "matchName": "ADBE Scale",
+    "valueType": "ThreeD",
+    "value": [
+     100,
+     100,
+     100
+    ],
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > Orientation",
+    "matchName": "ADBE Orientation",
+    "valueType": "ThreeD_SPATIAL",
+    "value": [
+     0,
+     0,
+     0
+    ],
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > X Rotation",
+    "matchName": "ADBE Rotate X",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > Y Rotation",
+    "matchName": "ADBE Rotate Y",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > Z Rotation",
+    "matchName": "ADBE Rotate Z",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > Opacity",
+    "matchName": "ADBE Opacity",
+    "valueType": "OneD",
+    "value": 100,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > Appears in Reflections",
+    "matchName": "ADBE Envir Appear in Reflect",
+    "valueType": "OneD",
+    "value": 1,
+    "anim": false,
+    "expr": false
+   },
+   {
+    "path": "Geometry Options",
+    "matchName": "ADBE Extrsn Options Group"
+   },
+   {
+    "path": "Geometry Options > Bevel Style",
+    "matchName": "ADBE Bevel Styles",
+    "valueType": "OneD",
+    "value": 1,
+    "min": 1,
+    "max": 4,
+    "anim": false,
+    "expr": false
+   },
+   {
+    "path": "Geometry Options > Bevel Direction",
+    "matchName": "ADBE Bevel Direction",
+    "valueType": "OneD",
+    "value": 1,
+    "min": 1,
+    "max": 2,
+    "anim": false,
+    "expr": false
+   },
+   {
+    "path": "Geometry Options > Bevel Depth",
+    "matchName": "ADBE Bevel Depth",
+    "valueType": "OneD",
+    "value": 2,
+    "min": 0,
+    "max": 1000,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Geometry Options > Hole Bevel Depth",
+    "matchName": "ADBE Hole Bevel Depth",
+    "valueType": "OneD",
+    "value": 100,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Geometry Options > Extrusion Depth",
+    "matchName": "ADBE Extrsn Depth",
+    "valueType": "OneD",
+    "value": 0,
+    "min": 0,
+    "max": 10000,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Material Options",
+    "matchName": "ADBE Material Options Group"
+   },
+   {
+    "path": "Material Options > Casts Shadows",
+    "matchName": "ADBE Casts Shadows",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": false,
+    "expr": false
+   },
+   {
+    "path": "Material Options > Light Transmission",
+    "matchName": "ADBE Light Transmission",
+    "valueType": "OneD",
+    "value": 0,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Material Options > Accepts Shadows",
+    "matchName": "ADBE Accepts Shadows",
+    "valueType": "OneD",
+    "value": 1,
+    "anim": false,
+    "expr": false
+   },
+   {
+    "path": "Material Options > Accepts Lights",
+    "matchName": "ADBE Accepts Lights",
+    "valueType": "OneD",
+    "value": 1,
+    "anim": false,
+    "expr": false
+   },
+   {
+    "path": "Material Options > Shadow Color",
+    "matchName": "ADBE Shadow Color",
+    "valueType": "COLOR",
+    "value": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "min": -3921568.62745098,
+    "max": 3921568.62745098,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Material Options > Appears in Reflections",
+    "matchName": "ADBE Appears in Reflections",
+    "valueType": "OneD",
+    "value": 1,
+    "anim": false,
+    "expr": false
+   },
+   {
+    "path": "Material Options > Ambient",
+    "matchName": "ADBE Ambient Coefficient",
+    "valueType": "OneD",
+    "value": 100,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Material Options > Diffuse",
+    "matchName": "ADBE Diffuse Coefficient",
+    "valueType": "OneD",
+    "value": 50,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Material Options > Specular Intensity",
+    "matchName": "ADBE Specular Coefficient",
+    "valueType": "OneD",
+    "value": 50,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Material Options > Specular Shininess",
+    "matchName": "ADBE Shininess Coefficient",
+    "valueType": "OneD",
+    "value": 5,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Material Options > Metal",
+    "matchName": "ADBE Metal Coefficient",
+    "valueType": "OneD",
+    "value": 100,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Material Options > Reflection Intensity",
+    "matchName": "ADBE Reflection Coefficient",
+    "valueType": "OneD",
+    "value": 0,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Material Options > Reflection Sharpness",
+    "matchName": "ADBE Glossiness Coefficient",
+    "valueType": "OneD",
+    "value": 100,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Material Options > Reflection Rolloff",
+    "matchName": "ADBE Fresnel Coefficient",
+    "valueType": "OneD",
+    "value": 0,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Material Options > Transparency",
+    "matchName": "ADBE Transparency Coefficient",
+    "valueType": "OneD",
+    "value": 0,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Material Options > Transparency Rolloff",
+    "matchName": "ADBE Transp Rolloff",
+    "valueType": "OneD",
+    "value": 0,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Material Options > Index of Refraction",
+    "matchName": "ADBE Index of Refraction",
+    "valueType": "OneD",
+    "value": 1,
+    "min": 1,
+    "max": 5,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Audio",
+    "matchName": "ADBE Audio Group"
+   },
+   {
+    "path": "Audio > Audio Levels",
+    "matchName": "ADBE Audio Levels",
+    "valueType": "TwoD",
+    "value": [
+     0,
+     0
+    ],
+    "min": -192,
+    "max": 24,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Sets",
+    "matchName": "ADBE Layer Sets"
+   }
+  ],
+  "shape3D": [
+   {
+    "path": "Transform",
+    "matchName": "ADBE Transform Group"
+   },
+   {
+    "path": "Transform > Anchor Point",
+    "matchName": "ADBE Anchor Point",
+    "valueType": "ThreeD_SPATIAL",
+    "value": [
+     0,
+     0,
+     0
+    ],
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > Position",
+    "matchName": "ADBE Position",
+    "valueType": "ThreeD_SPATIAL",
+    "value": [
+     960,
+     540,
+     0
+    ],
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > X Position",
+    "matchName": "ADBE Position_0",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Y Position",
+    "matchName": "ADBE Position_1",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Z Position",
+    "matchName": "ADBE Position_2",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Scale",
+    "matchName": "ADBE Scale",
+    "valueType": "ThreeD",
+    "value": [
+     100,
+     100,
+     100
+    ],
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > Orientation",
+    "matchName": "ADBE Orientation",
+    "valueType": "ThreeD_SPATIAL",
+    "value": [
+     0,
+     0,
+     0
+    ],
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > X Rotation",
+    "matchName": "ADBE Rotate X",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > Y Rotation",
+    "matchName": "ADBE Rotate Y",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > Z Rotation",
+    "matchName": "ADBE Rotate Z",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > Opacity",
+    "matchName": "ADBE Opacity",
+    "valueType": "OneD",
+    "value": 100,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > Appears in Reflections",
+    "matchName": "ADBE Envir Appear in Reflect",
+    "valueType": "OneD",
+    "value": 1,
+    "anim": false,
+    "expr": false
+   },
+   {
+    "path": "Geometry Options",
+    "matchName": "ADBE Extrsn Options Group"
+   },
+   {
+    "path": "Geometry Options > Bevel Style",
+    "matchName": "ADBE Bevel Styles",
+    "valueType": "OneD",
+    "value": 1,
+    "min": 1,
+    "max": 4,
+    "anim": false,
+    "expr": false
+   },
+   {
+    "path": "Geometry Options > Bevel Direction",
+    "matchName": "ADBE Bevel Direction",
+    "valueType": "OneD",
+    "value": 1,
+    "min": 1,
+    "max": 2,
+    "anim": false,
+    "expr": false
+   },
+   {
+    "path": "Geometry Options > Bevel Depth",
+    "matchName": "ADBE Bevel Depth",
+    "valueType": "OneD",
+    "value": 2,
+    "min": 0,
+    "max": 1000,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Geometry Options > Hole Bevel Depth",
+    "matchName": "ADBE Hole Bevel Depth",
+    "valueType": "OneD",
+    "value": 100,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Geometry Options > Extrusion Depth",
+    "matchName": "ADBE Extrsn Depth",
+    "valueType": "OneD",
+    "value": 0,
+    "min": 0,
+    "max": 10000,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Material Options",
+    "matchName": "ADBE Material Options Group"
+   },
+   {
+    "path": "Material Options > Casts Shadows",
+    "matchName": "ADBE Casts Shadows",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": false,
+    "expr": false
+   },
+   {
+    "path": "Material Options > Light Transmission",
+    "matchName": "ADBE Light Transmission",
+    "valueType": "OneD",
+    "value": 0,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Material Options > Accepts Shadows",
+    "matchName": "ADBE Accepts Shadows",
+    "valueType": "OneD",
+    "value": 1,
+    "anim": false,
+    "expr": false
+   },
+   {
+    "path": "Material Options > Accepts Lights",
+    "matchName": "ADBE Accepts Lights",
+    "valueType": "OneD",
+    "value": 1,
+    "anim": false,
+    "expr": false
+   },
+   {
+    "path": "Material Options > Shadow Color",
+    "matchName": "ADBE Shadow Color",
+    "valueType": "COLOR",
+    "value": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "min": -3921568.62745098,
+    "max": 3921568.62745098,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Material Options > Appears in Reflections",
+    "matchName": "ADBE Appears in Reflections",
+    "valueType": "OneD",
+    "value": 1,
+    "anim": false,
+    "expr": false
+   },
+   {
+    "path": "Material Options > Ambient",
+    "matchName": "ADBE Ambient Coefficient",
+    "valueType": "OneD",
+    "value": 100,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Material Options > Diffuse",
+    "matchName": "ADBE Diffuse Coefficient",
+    "valueType": "OneD",
+    "value": 50,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Material Options > Specular Intensity",
+    "matchName": "ADBE Specular Coefficient",
+    "valueType": "OneD",
+    "value": 50,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Material Options > Specular Shininess",
+    "matchName": "ADBE Shininess Coefficient",
+    "valueType": "OneD",
+    "value": 5,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Material Options > Metal",
+    "matchName": "ADBE Metal Coefficient",
+    "valueType": "OneD",
+    "value": 100,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Material Options > Reflection Intensity",
+    "matchName": "ADBE Reflection Coefficient",
+    "valueType": "OneD",
+    "value": 0,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Material Options > Reflection Sharpness",
+    "matchName": "ADBE Glossiness Coefficient",
+    "valueType": "OneD",
+    "value": 100,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Material Options > Reflection Rolloff",
+    "matchName": "ADBE Fresnel Coefficient",
+    "valueType": "OneD",
+    "value": 0,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Material Options > Transparency",
+    "matchName": "ADBE Transparency Coefficient",
+    "valueType": "OneD",
+    "value": 0,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Material Options > Transparency Rolloff",
+    "matchName": "ADBE Transp Rolloff",
+    "valueType": "OneD",
+    "value": 0,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Material Options > Index of Refraction",
+    "matchName": "ADBE Index of Refraction",
+    "valueType": "OneD",
+    "value": 1,
+    "min": 1,
+    "max": 5,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Audio",
+    "matchName": "ADBE Audio Group"
+   },
+   {
+    "path": "Audio > Audio Levels",
+    "matchName": "ADBE Audio Levels",
+    "valueType": "TwoD",
+    "value": [
+     0,
+     0
+    ],
+    "min": -192,
+    "max": 24,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Sets",
+    "matchName": "ADBE Layer Sets"
+   },
+   {
+    "path": "",
+    "matchName": "ADBE Layer Credential ID"
+   }
+  ],
+  "camera": [
+   {
+    "path": "Transform",
+    "matchName": "ADBE Transform Group"
+   },
+   {
+    "path": "Transform > Point of Interest",
+    "matchName": "ADBE Anchor Point",
+    "valueType": "ThreeD_SPATIAL",
+    "value": [
+     960,
+     540,
+     0
+    ],
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > Position",
+    "matchName": "ADBE Position",
+    "valueType": "ThreeD_SPATIAL",
+    "value": [
+     0,
+     0,
+     -2666.6667
+    ],
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > X Position",
+    "matchName": "ADBE Position_0",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Y Position",
+    "matchName": "ADBE Position_1",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Z Position",
+    "matchName": "ADBE Position_2",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Scale",
+    "matchName": "ADBE Scale",
+    "valueType": "ThreeD",
+    "value": [
+     100,
+     100,
+     100
+    ],
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Orientation",
+    "matchName": "ADBE Orientation",
+    "valueType": "ThreeD_SPATIAL",
+    "value": [
+     0,
+     0,
+     0
+    ],
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > X Rotation",
+    "matchName": "ADBE Rotate X",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > Y Rotation",
+    "matchName": "ADBE Rotate Y",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > Z Rotation",
+    "matchName": "ADBE Rotate Z",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > Opacity",
+    "matchName": "ADBE Opacity",
+    "valueType": "OneD",
+    "value": 100,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Appears in Reflections",
+    "matchName": "ADBE Envir Appear in Reflect",
+    "valueType": "OneD",
+    "value": 1,
+    "anim": false,
+    "expr": false
+   },
+   {
+    "path": "Camera Options",
+    "matchName": "ADBE Camera Options Group"
+   },
+   {
+    "path": "Camera Options > Zoom",
+    "matchName": "ADBE Camera Zoom",
+    "valueType": "OneD",
+    "value": 2666.6666666,
+    "min": 1,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Camera Options > Depth of Field",
+    "matchName": "ADBE Camera Depth of Field",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Camera Options > Focus Distance",
+    "matchName": "ADBE Camera Focus Distance",
+    "valueType": "OneD",
+    "value": 2666.6666666,
+    "min": 0,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Camera Options > Aperture",
+    "matchName": "ADBE Camera Aperture",
+    "valueType": "OneD",
+    "value": 25.3093363329584,
+    "min": 0,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Camera Options > Blur Level",
+    "matchName": "ADBE Camera Blur Level",
+    "valueType": "OneD",
+    "value": 100,
+    "min": 0,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Camera Options > Focus Area Width",
+    "matchName": "ADBE Camera Focus Area Width",
+    "valueType": "OneD",
+    "value": 0,
+    "min": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Camera Options > Near, Far Blur Level",
+    "matchName": "ADBE Camera Split Blur Level",
+    "valueType": "TwoD",
+    "value": [
+     100,
+     100
+    ],
+    "min": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Camera Options > Iris Shape",
+    "matchName": "ADBE Iris Shape",
+    "valueType": "OneD",
+    "value": 1,
+    "min": 1,
+    "max": 10,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Camera Options > Iris Rotation",
+    "matchName": "ADBE Iris Rotation",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Camera Options > Iris Roundness",
+    "matchName": "ADBE Iris Roundness",
+    "valueType": "OneD",
+    "value": 0,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Camera Options > Iris Aspect Ratio",
+    "matchName": "ADBE Iris Aspect Ratio",
+    "valueType": "OneD",
+    "value": 1,
+    "min": 0.00999999977648,
+    "max": 100,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Camera Options > Iris Diffraction Fringe",
+    "matchName": "ADBE Iris Diffraction Fringe",
+    "valueType": "OneD",
+    "value": 0,
+    "min": 0,
+    "max": 500,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Camera Options > Highlight Gain",
+    "matchName": "ADBE Iris Highlight Gain",
+    "valueType": "OneD",
+    "value": 0,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Camera Options > Highlight Threshold",
+    "matchName": "ADBE Iris Highlight Threshold",
+    "valueType": "OneD",
+    "value": 1,
+    "min": 0,
+    "max": 1,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Camera Options > Highlight Saturation",
+    "matchName": "ADBE Iris Hightlight Saturation",
+    "valueType": "OneD",
+    "value": 0,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": true
+   }
+  ],
+  "nullLayer3D": [
+   {
+    "path": "Time Remap",
+    "matchName": "ADBE Time Remapping",
+    "valueType": "OneD",
+    "value": 0,
+    "min": 0,
+    "max": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Motion Trackers",
+    "matchName": "ADBE MTrackers"
+   },
+   {
+    "path": "Transform",
+    "matchName": "ADBE Transform Group"
+   },
+   {
+    "path": "Transform > Anchor Point",
+    "matchName": "ADBE Anchor Point",
+    "valueType": "ThreeD_SPATIAL",
+    "value": [
+     0,
+     0,
+     0
+    ],
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > Position",
+    "matchName": "ADBE Position",
+    "valueType": "ThreeD_SPATIAL",
+    "value": [
+     960,
+     540,
+     0
+    ],
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > X Position",
+    "matchName": "ADBE Position_0",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Y Position",
+    "matchName": "ADBE Position_1",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Z Position",
+    "matchName": "ADBE Position_2",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Scale",
+    "matchName": "ADBE Scale",
+    "valueType": "ThreeD",
+    "value": [
+     100,
+     100,
+     100
+    ],
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > Orientation",
+    "matchName": "ADBE Orientation",
+    "valueType": "ThreeD_SPATIAL",
+    "value": [
+     0,
+     0,
+     0
+    ],
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > X Rotation",
+    "matchName": "ADBE Rotate X",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > Y Rotation",
+    "matchName": "ADBE Rotate Y",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > Z Rotation",
+    "matchName": "ADBE Rotate Z",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > Opacity",
+    "matchName": "ADBE Opacity",
+    "valueType": "OneD",
+    "value": 0,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > Appears in Reflections",
+    "matchName": "ADBE Envir Appear in Reflect",
+    "valueType": "OneD",
+    "value": 1,
+    "anim": false,
+    "expr": false
+   },
+   {
+    "path": "Geometry Options",
+    "matchName": "ADBE Plane Options Group"
+   },
+   {
+    "path": "Geometry Options > Curvature",
+    "matchName": "ADBE Plane Curvature",
+    "valueType": "OneD",
+    "value": 0,
+    "min": -100,
+    "max": 100,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Geometry Options > Segments",
+    "matchName": "ADBE Plane Subdivision",
+    "valueType": "OneD",
+    "value": 4,
+    "min": 2,
+    "max": 256,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Geometry Options",
+    "matchName": "ADBE Extrsn Options Group"
+   },
+   {
+    "path": "Geometry Options > Bevel Style",
+    "matchName": "ADBE Bevel Styles",
+    "valueType": "OneD",
+    "value": 1,
+    "min": 1,
+    "max": 4,
+    "anim": false,
+    "expr": false
+   },
+   {
+    "path": "Geometry Options > Bevel Direction",
+    "matchName": "ADBE Bevel Direction",
+    "valueType": "OneD",
+    "value": 1,
+    "min": 1,
+    "max": 2,
+    "anim": false,
+    "expr": false
+   },
+   {
+    "path": "Geometry Options > Bevel Depth",
+    "matchName": "ADBE Bevel Depth",
+    "valueType": "OneD",
+    "value": 2,
+    "min": 0,
+    "max": 1000,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Geometry Options > Hole Bevel Depth",
+    "matchName": "ADBE Hole Bevel Depth",
+    "valueType": "OneD",
+    "value": 100,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Geometry Options > Extrusion Depth",
+    "matchName": "ADBE Extrsn Depth",
+    "valueType": "OneD",
+    "value": 0,
+    "min": 0,
+    "max": 10000,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Material Options",
+    "matchName": "ADBE Material Options Group"
+   },
+   {
+    "path": "Material Options > Casts Shadows",
+    "matchName": "ADBE Casts Shadows",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": false,
+    "expr": false
+   },
+   {
+    "path": "Material Options > Light Transmission",
+    "matchName": "ADBE Light Transmission",
+    "valueType": "OneD",
+    "value": 0,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Material Options > Accepts Shadows",
+    "matchName": "ADBE Accepts Shadows",
+    "valueType": "OneD",
+    "value": 1,
+    "anim": false,
+    "expr": false
+   },
+   {
+    "path": "Material Options > Accepts Lights",
+    "matchName": "ADBE Accepts Lights",
+    "valueType": "OneD",
+    "value": 1,
+    "anim": false,
+    "expr": false
+   },
+   {
+    "path": "Material Options > Shadow Color",
+    "matchName": "ADBE Shadow Color",
+    "valueType": "COLOR",
+    "value": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "min": -3921568.62745098,
+    "max": 3921568.62745098,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Material Options > Appears in Reflections",
+    "matchName": "ADBE Appears in Reflections",
+    "valueType": "OneD",
+    "value": 1,
+    "anim": false,
+    "expr": false
+   },
+   {
+    "path": "Material Options > Ambient",
+    "matchName": "ADBE Ambient Coefficient",
+    "valueType": "OneD",
+    "value": 100,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Material Options > Diffuse",
+    "matchName": "ADBE Diffuse Coefficient",
+    "valueType": "OneD",
+    "value": 50,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Material Options > Specular Intensity",
+    "matchName": "ADBE Specular Coefficient",
+    "valueType": "OneD",
+    "value": 50,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Material Options > Specular Shininess",
+    "matchName": "ADBE Shininess Coefficient",
+    "valueType": "OneD",
+    "value": 5,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Material Options > Metal",
+    "matchName": "ADBE Metal Coefficient",
+    "valueType": "OneD",
+    "value": 100,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Material Options > Reflection Intensity",
+    "matchName": "ADBE Reflection Coefficient",
+    "valueType": "OneD",
+    "value": 0,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Material Options > Reflection Sharpness",
+    "matchName": "ADBE Glossiness Coefficient",
+    "valueType": "OneD",
+    "value": 100,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Material Options > Reflection Rolloff",
+    "matchName": "ADBE Fresnel Coefficient",
+    "valueType": "OneD",
+    "value": 0,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Material Options > Transparency",
+    "matchName": "ADBE Transparency Coefficient",
+    "valueType": "OneD",
+    "value": 0,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Material Options > Transparency Rolloff",
+    "matchName": "ADBE Transp Rolloff",
+    "valueType": "OneD",
+    "value": 0,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Material Options > Index of Refraction",
+    "matchName": "ADBE Index of Refraction",
+    "valueType": "OneD",
+    "value": 1,
+    "min": 1,
+    "max": 5,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Audio",
+    "matchName": "ADBE Audio Group"
+   },
+   {
+    "path": "Audio > Audio Levels",
+    "matchName": "ADBE Audio Levels",
+    "valueType": "TwoD",
+    "value": [
+     0,
+     0
+    ],
+    "min": -192,
+    "max": 24,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Data",
+    "matchName": "ADBE Data Group"
+   },
+   {
+    "path": "Essential Properties",
+    "matchName": "ADBE Layer Overrides"
+   },
+   {
+    "path": "Sets",
+    "matchName": "ADBE Layer Sets"
+   },
+   {
+    "path": "Replace Source",
+    "matchName": "ADBE Source Options Group"
+   },
+   {
+    "path": "Replace Source > Item Cache Entry",
+    "matchName": "ADBE Layer Source Alternate",
+    "valueType": "NO_VALUE",
+    "anim": true,
+    "expr": false
+   }
+  ],
+  "light_PARALLEL": [
+   {
+    "path": "Transform",
+    "matchName": "ADBE Transform Group"
+   },
+   {
+    "path": "Transform > Point of Interest",
+    "matchName": "ADBE Anchor Point",
+    "valueType": "ThreeD_SPATIAL",
+    "value": [
+     960,
+     540,
+     0
+    ],
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > Position",
+    "matchName": "ADBE Position",
+    "valueType": "ThreeD_SPATIAL",
+    "value": [
+     0,
+     0,
+     -1333.3333
+    ],
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > X Position",
+    "matchName": "ADBE Position_0",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Y Position",
+    "matchName": "ADBE Position_1",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Z Position",
+    "matchName": "ADBE Position_2",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Scale",
+    "matchName": "ADBE Scale",
+    "valueType": "ThreeD",
+    "value": [
+     100,
+     100,
+     100
+    ],
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Orientation",
+    "matchName": "ADBE Orientation",
+    "valueType": "ThreeD_SPATIAL",
+    "value": [
+     0,
+     0,
+     0
+    ],
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > X Rotation",
+    "matchName": "ADBE Rotate X",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Y Rotation",
+    "matchName": "ADBE Rotate Y",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Z Rotation",
+    "matchName": "ADBE Rotate Z",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Opacity",
+    "matchName": "ADBE Opacity",
+    "valueType": "OneD",
+    "value": 100,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Appears in Reflections",
+    "matchName": "ADBE Envir Appear in Reflect",
+    "valueType": "OneD",
+    "value": 1,
+    "anim": false,
+    "expr": false
+   },
+   {
+    "path": "Light Options",
+    "matchName": "ADBE Light Options Group"
+   },
+   {
+    "path": "Light Options > Source",
+    "matchName": "ADBE Light Env Atom"
+   },
+   {
+    "path": "Light Options > Background Visible",
+    "matchName": "ADBE Light Backgd Visible",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": false,
+    "expr": false
+   },
+   {
+    "path": "Light Options > Background Opacity",
+    "matchName": "ADBE Light Backgd Opacity",
+    "valueType": "OneD",
+    "value": 100,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Light Options > Background Blur",
+    "matchName": "ADBE Light Backgd Blur",
+    "valueType": "OneD",
+    "value": 0,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Light Options > Intensity",
+    "matchName": "ADBE Light Intensity",
+    "valueType": "OneD",
+    "value": 100,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Light Options > Color",
+    "matchName": "ADBE Light Color",
+    "valueType": "COLOR",
+    "value": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "min": -3921568.62745098,
+    "max": 3921568.62745098,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Light Options > Cone Angle",
+    "matchName": "ADBE Light Cone Angle",
+    "valueType": "OneD",
+    "value": 90,
+    "min": 0,
+    "max": 180,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Light Options > Cone Feather",
+    "matchName": "ADBE Light Cone Feather 2",
+    "valueType": "OneD",
+    "value": 50,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Light Options > Falloff",
+    "matchName": "ADBE Light Falloff Type",
+    "valueType": "OneD",
+    "value": 1,
+    "min": 1,
+    "max": 3,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Light Options > Radius",
+    "matchName": "ADBE Light Falloff Start",
+    "valueType": "OneD",
+    "value": 500,
+    "min": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Light Options > Falloff Distance",
+    "matchName": "ADBE Light Falloff Distance",
+    "valueType": "OneD",
+    "value": 500,
+    "min": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Light Options > Casts Shadows",
+    "matchName": "ADBE Casts Shadows",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": false,
+    "expr": false
+   },
+   {
+    "path": "Light Options > Shadow Darkness",
+    "matchName": "ADBE Light Shadow Darkness",
+    "valueType": "OneD",
+    "value": 100,
+    "min": 0,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Light Options > Shadow Diffusion",
+    "matchName": "ADBE Light Shadow Diffusion",
+    "valueType": "OneD",
+    "value": 0,
+    "min": 0,
+    "anim": true,
+    "expr": false
+   }
+  ],
+  "light_SPOT": [
+   {
+    "path": "Transform",
+    "matchName": "ADBE Transform Group"
+   },
+   {
+    "path": "Transform > Point of Interest",
+    "matchName": "ADBE Anchor Point",
+    "valueType": "ThreeD_SPATIAL",
+    "value": [
+     960,
+     540,
+     0
+    ],
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > Position",
+    "matchName": "ADBE Position",
+    "valueType": "ThreeD_SPATIAL",
+    "value": [
+     0,
+     0,
+     -1333.3333
+    ],
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > X Position",
+    "matchName": "ADBE Position_0",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Y Position",
+    "matchName": "ADBE Position_1",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Z Position",
+    "matchName": "ADBE Position_2",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Scale",
+    "matchName": "ADBE Scale",
+    "valueType": "ThreeD",
+    "value": [
+     100,
+     100,
+     100
+    ],
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Orientation",
+    "matchName": "ADBE Orientation",
+    "valueType": "ThreeD_SPATIAL",
+    "value": [
+     0,
+     0,
+     0
+    ],
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > X Rotation",
+    "matchName": "ADBE Rotate X",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > Y Rotation",
+    "matchName": "ADBE Rotate Y",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > Z Rotation",
+    "matchName": "ADBE Rotate Z",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > Opacity",
+    "matchName": "ADBE Opacity",
+    "valueType": "OneD",
+    "value": 100,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Appears in Reflections",
+    "matchName": "ADBE Envir Appear in Reflect",
+    "valueType": "OneD",
+    "value": 1,
+    "anim": false,
+    "expr": false
+   },
+   {
+    "path": "Light Options",
+    "matchName": "ADBE Light Options Group"
+   },
+   {
+    "path": "Light Options > Source",
+    "matchName": "ADBE Light Env Atom"
+   },
+   {
+    "path": "Light Options > Background Visible",
+    "matchName": "ADBE Light Backgd Visible",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": false,
+    "expr": false
+   },
+   {
+    "path": "Light Options > Background Opacity",
+    "matchName": "ADBE Light Backgd Opacity",
+    "valueType": "OneD",
+    "value": 100,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Light Options > Background Blur",
+    "matchName": "ADBE Light Backgd Blur",
+    "valueType": "OneD",
+    "value": 0,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Light Options > Intensity",
+    "matchName": "ADBE Light Intensity",
+    "valueType": "OneD",
+    "value": 100,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Light Options > Color",
+    "matchName": "ADBE Light Color",
+    "valueType": "COLOR",
+    "value": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "min": -3921568.62745098,
+    "max": 3921568.62745098,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Light Options > Cone Angle",
+    "matchName": "ADBE Light Cone Angle",
+    "valueType": "OneD",
+    "value": 90,
+    "min": 0,
+    "max": 180,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Light Options > Cone Feather",
+    "matchName": "ADBE Light Cone Feather 2",
+    "valueType": "OneD",
+    "value": 50,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Light Options > Falloff",
+    "matchName": "ADBE Light Falloff Type",
+    "valueType": "OneD",
+    "value": 1,
+    "min": 1,
+    "max": 3,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Light Options > Radius",
+    "matchName": "ADBE Light Falloff Start",
+    "valueType": "OneD",
+    "value": 500,
+    "min": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Light Options > Falloff Distance",
+    "matchName": "ADBE Light Falloff Distance",
+    "valueType": "OneD",
+    "value": 500,
+    "min": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Light Options > Casts Shadows",
+    "matchName": "ADBE Casts Shadows",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": false,
+    "expr": false
+   },
+   {
+    "path": "Light Options > Shadow Darkness",
+    "matchName": "ADBE Light Shadow Darkness",
+    "valueType": "OneD",
+    "value": 100,
+    "min": 0,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Light Options > Shadow Diffusion",
+    "matchName": "ADBE Light Shadow Diffusion",
+    "valueType": "OneD",
+    "value": 0,
+    "min": 0,
+    "anim": true,
+    "expr": true
+   }
+  ],
+  "light_POINT": [
+   {
+    "path": "Transform",
+    "matchName": "ADBE Transform Group"
+   },
+   {
+    "path": "Transform > Point of Interest",
+    "matchName": "ADBE Anchor Point",
+    "valueType": "ThreeD_SPATIAL",
+    "value": [
+     960,
+     540,
+     0
+    ],
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Position",
+    "matchName": "ADBE Position",
+    "valueType": "ThreeD_SPATIAL",
+    "value": [
+     0,
+     0,
+     -1333.3333
+    ],
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > X Position",
+    "matchName": "ADBE Position_0",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Y Position",
+    "matchName": "ADBE Position_1",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Z Position",
+    "matchName": "ADBE Position_2",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Scale",
+    "matchName": "ADBE Scale",
+    "valueType": "ThreeD",
+    "value": [
+     100,
+     100,
+     100
+    ],
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Orientation",
+    "matchName": "ADBE Orientation",
+    "valueType": "ThreeD_SPATIAL",
+    "value": [
+     0,
+     0,
+     0
+    ],
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > X Rotation",
+    "matchName": "ADBE Rotate X",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Y Rotation",
+    "matchName": "ADBE Rotate Y",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Z Rotation",
+    "matchName": "ADBE Rotate Z",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Opacity",
+    "matchName": "ADBE Opacity",
+    "valueType": "OneD",
+    "value": 100,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Appears in Reflections",
+    "matchName": "ADBE Envir Appear in Reflect",
+    "valueType": "OneD",
+    "value": 1,
+    "anim": false,
+    "expr": false
+   },
+   {
+    "path": "Light Options",
+    "matchName": "ADBE Light Options Group"
+   },
+   {
+    "path": "Light Options > Source",
+    "matchName": "ADBE Light Env Atom"
+   },
+   {
+    "path": "Light Options > Background Visible",
+    "matchName": "ADBE Light Backgd Visible",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": false,
+    "expr": false
+   },
+   {
+    "path": "Light Options > Background Opacity",
+    "matchName": "ADBE Light Backgd Opacity",
+    "valueType": "OneD",
+    "value": 100,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Light Options > Background Blur",
+    "matchName": "ADBE Light Backgd Blur",
+    "valueType": "OneD",
+    "value": 0,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Light Options > Intensity",
+    "matchName": "ADBE Light Intensity",
+    "valueType": "OneD",
+    "value": 100,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Light Options > Color",
+    "matchName": "ADBE Light Color",
+    "valueType": "COLOR",
+    "value": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "min": -3921568.62745098,
+    "max": 3921568.62745098,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Light Options > Cone Angle",
+    "matchName": "ADBE Light Cone Angle",
+    "valueType": "OneD",
+    "value": 90,
+    "min": 0,
+    "max": 180,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Light Options > Cone Feather",
+    "matchName": "ADBE Light Cone Feather 2",
+    "valueType": "OneD",
+    "value": 50,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Light Options > Falloff",
+    "matchName": "ADBE Light Falloff Type",
+    "valueType": "OneD",
+    "value": 1,
+    "min": 1,
+    "max": 3,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Light Options > Radius",
+    "matchName": "ADBE Light Falloff Start",
+    "valueType": "OneD",
+    "value": 500,
+    "min": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Light Options > Falloff Distance",
+    "matchName": "ADBE Light Falloff Distance",
+    "valueType": "OneD",
+    "value": 500,
+    "min": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Light Options > Casts Shadows",
+    "matchName": "ADBE Casts Shadows",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": false,
+    "expr": false
+   },
+   {
+    "path": "Light Options > Shadow Darkness",
+    "matchName": "ADBE Light Shadow Darkness",
+    "valueType": "OneD",
+    "value": 100,
+    "min": 0,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Light Options > Shadow Diffusion",
+    "matchName": "ADBE Light Shadow Diffusion",
+    "valueType": "OneD",
+    "value": 0,
+    "min": 0,
+    "anim": true,
+    "expr": true
+   }
+  ],
+  "light_AMBIENT": [
+   {
+    "path": "Transform",
+    "matchName": "ADBE Transform Group"
+   },
+   {
+    "path": "Transform > Point of Interest",
+    "matchName": "ADBE Anchor Point",
+    "valueType": "ThreeD_SPATIAL",
+    "value": [
+     960,
+     540,
+     0
+    ],
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Position",
+    "matchName": "ADBE Position",
+    "valueType": "ThreeD_SPATIAL",
+    "value": [
+     0,
+     0,
+     -1333.3333
+    ],
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > X Position",
+    "matchName": "ADBE Position_0",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Y Position",
+    "matchName": "ADBE Position_1",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Z Position",
+    "matchName": "ADBE Position_2",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Scale",
+    "matchName": "ADBE Scale",
+    "valueType": "ThreeD",
+    "value": [
+     100,
+     100,
+     100
+    ],
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Orientation",
+    "matchName": "ADBE Orientation",
+    "valueType": "ThreeD_SPATIAL",
+    "value": [
+     0,
+     0,
+     0
+    ],
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > X Rotation",
+    "matchName": "ADBE Rotate X",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > Y Rotation",
+    "matchName": "ADBE Rotate Y",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > Z Rotation",
+    "matchName": "ADBE Rotate Z",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Opacity",
+    "matchName": "ADBE Opacity",
+    "valueType": "OneD",
+    "value": 100,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Appears in Reflections",
+    "matchName": "ADBE Envir Appear in Reflect",
+    "valueType": "OneD",
+    "value": 1,
+    "anim": false,
+    "expr": false
+   },
+   {
+    "path": "Light Options",
+    "matchName": "ADBE Light Options Group"
+   },
+   {
+    "path": "Light Options > Source",
+    "matchName": "ADBE Light Env Atom"
+   },
+   {
+    "path": "Light Options > Background Visible",
+    "matchName": "ADBE Light Backgd Visible",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": false,
+    "expr": false
+   },
+   {
+    "path": "Light Options > Background Opacity",
+    "matchName": "ADBE Light Backgd Opacity",
+    "valueType": "OneD",
+    "value": 100,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Light Options > Background Blur",
+    "matchName": "ADBE Light Backgd Blur",
+    "valueType": "OneD",
+    "value": 0,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Light Options > Intensity",
+    "matchName": "ADBE Light Intensity",
+    "valueType": "OneD",
+    "value": 100,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Light Options > Color",
+    "matchName": "ADBE Light Color",
+    "valueType": "COLOR",
+    "value": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "min": -3921568.62745098,
+    "max": 3921568.62745098,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Light Options > Cone Angle",
+    "matchName": "ADBE Light Cone Angle",
+    "valueType": "OneD",
+    "value": 90,
+    "min": 0,
+    "max": 180,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Light Options > Cone Feather",
+    "matchName": "ADBE Light Cone Feather 2",
+    "valueType": "OneD",
+    "value": 50,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Light Options > Falloff",
+    "matchName": "ADBE Light Falloff Type",
+    "valueType": "OneD",
+    "value": 1,
+    "min": 1,
+    "max": 3,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Light Options > Radius",
+    "matchName": "ADBE Light Falloff Start",
+    "valueType": "OneD",
+    "value": 500,
+    "min": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Light Options > Falloff Distance",
+    "matchName": "ADBE Light Falloff Distance",
+    "valueType": "OneD",
+    "value": 500,
+    "min": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Light Options > Casts Shadows",
+    "matchName": "ADBE Casts Shadows",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": false,
+    "expr": false
+   },
+   {
+    "path": "Light Options > Shadow Darkness",
+    "matchName": "ADBE Light Shadow Darkness",
+    "valueType": "OneD",
+    "value": 100,
+    "min": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Light Options > Shadow Diffusion",
+    "matchName": "ADBE Light Shadow Diffusion",
+    "valueType": "OneD",
+    "value": 0,
+    "min": 0,
+    "anim": true,
+    "expr": false
+   }
+  ],
+  "light_ENVIRONMENT": [
+   {
+    "path": "Transform",
+    "matchName": "ADBE Transform Group"
+   },
+   {
+    "path": "Transform > Point of Interest",
+    "matchName": "ADBE Anchor Point",
+    "valueType": "ThreeD_SPATIAL",
+    "value": [
+     960,
+     540,
+     0
+    ],
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Position",
+    "matchName": "ADBE Position",
+    "valueType": "ThreeD_SPATIAL",
+    "value": [
+     0,
+     0,
+     -1333.3333
+    ],
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > X Position",
+    "matchName": "ADBE Position_0",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Y Position",
+    "matchName": "ADBE Position_1",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Z Position",
+    "matchName": "ADBE Position_2",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Scale",
+    "matchName": "ADBE Scale",
+    "valueType": "ThreeD",
+    "value": [
+     100,
+     100,
+     100
+    ],
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Orientation",
+    "matchName": "ADBE Orientation",
+    "valueType": "ThreeD_SPATIAL",
+    "value": [
+     0,
+     0,
+     0
+    ],
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > X Rotation",
+    "matchName": "ADBE Rotate X",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > Y Rotation",
+    "matchName": "ADBE Rotate Y",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Transform > Z Rotation",
+    "matchName": "ADBE Rotate Z",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Opacity",
+    "matchName": "ADBE Opacity",
+    "valueType": "OneD",
+    "value": 100,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Transform > Appears in Reflections",
+    "matchName": "ADBE Envir Appear in Reflect",
+    "valueType": "OneD",
+    "value": 1,
+    "anim": false,
+    "expr": false
+   },
+   {
+    "path": "Light Options",
+    "matchName": "ADBE Light Options Group"
+   },
+   {
+    "path": "Light Options > Source",
+    "matchName": "ADBE Light Env Atom"
+   },
+   {
+    "path": "Light Options > Background Visible",
+    "matchName": "ADBE Light Backgd Visible",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": false,
+    "expr": false
+   },
+   {
+    "path": "Light Options > Background Opacity",
+    "matchName": "ADBE Light Backgd Opacity",
+    "valueType": "OneD",
+    "value": 100,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Light Options > Background Blur",
+    "matchName": "ADBE Light Backgd Blur",
+    "valueType": "OneD",
+    "value": 0,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Light Options > Intensity",
+    "matchName": "ADBE Light Intensity",
+    "valueType": "OneD",
+    "value": 100,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Light Options > Color",
+    "matchName": "ADBE Light Color",
+    "valueType": "COLOR",
+    "value": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "min": -3921568.62745098,
+    "max": 3921568.62745098,
+    "anim": true,
+    "expr": true
+   },
+   {
+    "path": "Light Options > Cone Angle",
+    "matchName": "ADBE Light Cone Angle",
+    "valueType": "OneD",
+    "value": 90,
+    "min": 0,
+    "max": 180,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Light Options > Cone Feather",
+    "matchName": "ADBE Light Cone Feather 2",
+    "valueType": "OneD",
+    "value": 50,
+    "min": 0,
+    "max": 100,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Light Options > Falloff",
+    "matchName": "ADBE Light Falloff Type",
+    "valueType": "OneD",
+    "value": 1,
+    "min": 1,
+    "max": 3,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Light Options > Radius",
+    "matchName": "ADBE Light Falloff Start",
+    "valueType": "OneD",
+    "value": 500,
+    "min": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Light Options > Falloff Distance",
+    "matchName": "ADBE Light Falloff Distance",
+    "valueType": "OneD",
+    "value": 500,
+    "min": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Light Options > Casts Shadows",
+    "matchName": "ADBE Casts Shadows",
+    "valueType": "OneD",
+    "value": 0,
+    "anim": false,
+    "expr": false
+   },
+   {
+    "path": "Light Options > Shadow Darkness",
+    "matchName": "ADBE Light Shadow Darkness",
+    "valueType": "OneD",
+    "value": 100,
+    "min": 0,
+    "anim": true,
+    "expr": false
+   },
+   {
+    "path": "Light Options > Shadow Diffusion",
+    "matchName": "ADBE Light Shadow Diffusion",
+    "valueType": "OneD",
+    "value": 0,
+    "min": 0,
+    "anim": true,
+    "expr": false
+   }
+  ]
+ }
+}
