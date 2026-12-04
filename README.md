@@ -46,3 +46,5 @@ npx @anthropic-ai/mcpb pack . sdr-atom.mcpb
 ## License
 
 MIT
+
+- `knowledge/EFEKT_KULLANIM_REHBERI.md` — her efekt ne işe yarar, etkili ayarlar, kombinasyon tarifleri (Kramer/Video Copilot, Texturelabs, SonduckFilm teknikleri, eklentisiz).
