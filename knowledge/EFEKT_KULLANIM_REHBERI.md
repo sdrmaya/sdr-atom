@@ -25,8 +25,10 @@ Biçim: **Ne işe yarar** · **Etkili ayar** · **Tuzak** · **İyi eşleşir**
 
 **Fractal Noise** `ADBE Fractal Noise`
 - Ne: prosedürel gürültü dokusu; neredeyse her haritanın kaynağı.
-- Etkili: Contrast 150–300 + Brightness −30…−80 → koyu zeminde ince "tel" yapılar (enerji, duman telleri). Fractal Type: *Dynamic* / *Dynamic Twist* (akışkan), *Turbulent Smooth* (bulut). Noise Type *Soft Linear* (yumuşak) / *Block* (glitch için dikdörtgen). Transform > Scale geniş = büyük formlar; Uniform Scaling kapalı + Scale Width 2000+ = yatay çizgiler (glitch/yağmur hızı). Animasyon: **Evolution** expression `time*90`; akış için Offset Turbulence'ı canlandır. Loop: Evolution Options > Cycle Evolution açık, Cycle (in Revolutions) tam sayı ve süreyle eşleşsin.
+- Etkili: Contrast/Brightness tek başına **ince tel üretmez** (AE 26.5 testi, 4 Ara 2026): kalın leke ya da düz beyaz verir. İnce, kesintisiz tel için **eş-yükselti (bant) yöntemi**: Basic + Soft Linear → **Extract** (Luminance, Black 126, White 129, Softness 3/3) → Fill beyaz → gürültünün %50 çizgileri ince teller olarak kalır (bkz. 3.1). Fractal Type: *Dynamic* / *Dynamic Twist* (akışkan), *Turbulent Smooth* (bulut). Noise Type *Soft Linear* (yumuşak) / *Block* (glitch için dikdörtgen). Transform > Scale geniş = büyük formlar; Uniform Scaling kapalı + Scale Width 2000+ = yatay çizgiler (glitch/yağmur hızı). Animasyon: **Evolution** expression `time*90`; akış için Offset Turbulence'ı canlandır. Loop: Evolution Options > Cycle Evolution açık, Cycle (in Revolutions) tam sayı ve süreyle eşleşsin.
 - Tuzak: GPU render hatası (yukarıda). Çok küçük Complexity düz görünür; 8+ ağırlaşır.
+- Tuzak (26.5 testi): **Invert, Contrast/Brightness'tan sonra uygulanıyor.** Invert açıkken *negatif* Brightness görüntüyü aydınlatır, pozitif karartır. Seyrek koyu nokta: Invert kapalı + Brightness yüksek pozitif; seyrek parlak nokta: Invert açık + Brightness yüksek pozitif (ya da Invert kapalı + negatif).
+- Tuzak: script'te Fractal Type açılır listesinin adları okunamıyor; 1 = Basic (varsayılan). Liste 5 parlak ağırlıklı çıktı veriyor (Contrast 250 / Brightness −50'de bile kare çoğunlukla beyaz). Başka tip seçeceksen önce `ae_preview_frame` ile bak.
 - Eşleşir: Colorama/Tint (renk), Polar Coordinates (tünel/halka), Find Edges (enerji ağı), Turbulent Displace, Displacement Map, Set Matte, Levels.
 
 **Turbulent Noise** `ADBE AIF Perlin Noise 3D` — Fractal Noise'un hızlı (GPU) kuzeni; arka plan dokusu için daha hafif. Aynı mantık.
@@ -35,7 +37,7 @@ Biçim: **Ne işe yarar** · **Etkili ayar** · **Tuzak** · **İyi eşleşir**
 
 **Gradient Ramp** `ADBE Ramp` / **4-Color Gradient** `ADBE 4ColorGradient` — maske/geçiş haritası, renk zemini. Gradient Wipe ile birleşince harita tabanlı geçiş.
 
-**Noise** `ADBE Noise2` / **Add Grain** `VISINF Grain Implant` — film tanesi. Add Grain'de preset (ör. Kodak 5218) + Intensity 0.3–0.6, Size ~1; Noise'ta %2–5 ve "Use Color Noise" kapalı. Son aşamada **ayar katmanında** uygula.
+**Noise** `ADBE Noise2` / **Add Grain** `VISINF Grain Implant` — film tanesi. Add Grain'de preset (ör. Kodak 5218) + Intensity 0.3–0.6, Size ~1; Noise'ta %2–5 ve "Use Color Noise" kapalı. Noise'u doğrudan ayar katmanında kullanacaksan **yanına blur/sharpen koyma**; tane şekillendirilecekse ayrı %50 gri solid + Overlay kullan (bkz. 5.1/2).
 
 **Grid** `ADBE Grid`, **Venetian Blinds**, **Radio Waves** `APC Radio Waves` — HUD/tech motifleri. Radio Waves: dalgaları prosedürel halka/sonar olarak üretir; Glow ile.
 
@@ -146,11 +148,13 @@ Biçim: **Ne işe yarar** · **Etkili ayar** · **Tuzak** · **İyi eşleşir**
 
 Her tarif: **katmanlar (üstten alta)** → **kilit ayarlar** → **neden işe yarıyor**.
 
-### 3.1 Enerji / elektrik (Kramer: Electric Energy)
-1. `NOISE_MAP` solid: Fractal Noise *Dynamic, Soft Linear*, Contrast 250+, Brightness −50 → ince tel yapılar; Evolution `time*200`.
-2. `ENERJI` solid (veya ince şerit/maske): turuncu-beyaz Fill; luma matte = NOISE_MAP; Turbulent Displace (Amount 30, Size 15); Glow ×2 (dar + geniş).
-3. Üstte ayar katmanı: Glow Threshold %75, Radius 10, Intensity 0.2 (son parıltı).
-- Neden: harita teli şekillendirir, displace titretir, katmanlı glow ışığı verir.
+### 3.1 Enerji / elektrik (Kramer: Electric Energy) — *AE 26.5'te test edildi, 4 Ara 2026*
+1. `NOISE_MAP` solid (gizli): Fractal Noise *Basic, Soft Linear*, Contrast 100, Brightness 0, Scale 300, Complexity 4, Evolution `time*200` → **Extract** (Luminance, Black 126, White 129, Black/White Softness 3) → **Fill** beyaz → **Turbulent Displace** (Amount 30, Size 15, Evolution `time*300`).
+2. `ENERJI` solid, beyaza yakın turuncu (1, 0.85, 0.6); **alpha matte** = NOISE_MAP; şerit maskesi (yalnız dikey feather ~240 px) enerjiyi bir banda toplar.
+3. `GLOW_AYAR` ayar katmanı ENERJI'nin üstünde: Glow ×2, Glow Colors *A & B* (A 1/0.75/0.35, B 1/0.25/0.02) — dar: Threshold %50, Radius 15, Intensity 2; geniş: Threshold %40, Radius 120, Intensity 1.
+4. En üstte `SON_PARILTI` ayar katmanı: Glow Threshold %75, Radius 10, Intensity 0.2.
+- Neden: Extract'ın dar bandı gürültünün %50 eş-yükselti çizgilerini bırakır → ince, kesintisiz, kıvrılan teller; displace titretir, katmanlı glow ışığı verir.
+- Testte çıkan tuzaklar (eski tarif): *Dynamic* + Contrast 250 / Brightness −50 + luma matte kareyi neredeyse tamamen doldurdu (ince tel yok). **Glow'u matte'li katmana koyma** — efektler matte'den önce işlenir, ışık telin dışına taşamaz; glow ayar katmanında olmalı. Turbulent Displace düz renkli solid'de hiçbir şey yapmaz; haritaya uygulanmalı.
 
 ### 3.2 Plazma / enerji ağı (Freaky Fractals)
 Fractal Noise → **Find Edges** (Invert açık) → Levels (siyahları bastır) → Tint/Colorama (mavi-mor) → Glow. Evolution canlandır. → canlı, damarlı enerji alanı.
@@ -170,6 +174,9 @@ Yazı veya logo kopyası → Fill beyaz → **CC Radial Fast Blur** (*Brightest*
 4. İkinci Set Matte: ön plan alpha (invert yok) → yalnız ön plan sınırları içinde kalsın.
 5. Mode Add / Screen, Opacity %30–60.
 - Neden: arka plan ışığı nesnenin kenarını sarar; kesilmiş gibi durmaz.
+- *AE 26.5 testi (4 Ara 2026, 1920×1080, parlak radyal arka plan önünde koyu yazı):* tarif olduğu gibi çalışıyor. Fast Box Blur 20 + Add %50 fazla geldi — nesne flu görünüyor. Doğal sonuç: **Fast Box Blur 8** (Iterations 3, Repeat Edge Pixels kapalı), **Add %40**. Kabaca blur ≈ kare yüksekliğinin %0,5–1'i; büyük tuvalde (LED) ölçekle.
+- Set Matte matte katmanının hareketini izliyor (expression'lı Position ile hareket eden yazıda sarma yazıyla birlikte gitti); precomp gerekmedi.
+- Set Matte, "Take Matte From Layer"ı katman sırasıyla tutar; script'te katmanları taşıdıktan *sonra* indeksi ata.
 
 ### 3.6 Renkli glitch (Kramer: Colorful Glitch)
 1. `GLITCH_MAP` precomp: Fractal Noise *Block* noise, Uniform Scaling kapalı, Scale Width 3000+, Height 20–80 (yatay bantlar), Contrast yüksek; ikinci Fractal Noise ince çizgiler Screen; Posterize Time 12; Fast Box Blur ince.
@@ -249,14 +256,15 @@ Texturelabs'in AE yaklaşımı Kramer'e benzer ama **doku ve baskı/analog estet
 ### 5.1 Analog film hasarı (9 parçalı, karıştır-eşle)
 Üstten alta, hepsi 16-bit comp'ta:
 1. **Gate weave** (ayar katmanı): Transform, Position'da iki eksen ayrı `wiggle` (yatay hızlı-küçük, dikey yavaş), Scale ~%101,5 (kenar boşluğu gizlenir).
-2. **Grain** (ayar): Noise ~%10 → Gaussian 6 → Unsharp Mask (Amount 300, Radius 3) → tane "keskin topak" olur, dijital gürültü gibi durmaz.
-3. **Çizikler** (solid, Multiply, dikeyde %2000 gerilmiş): Fractal Noise ters, yüksek kontrast, `time` ile kayan; Turbulent Displace değerleri wiggle'lı.
-4. **Lekeler** (solid, Multiply): Dynamic Fractal Noise ters, çok yüksek kontrast, Random Seed `time` ile her kare değişir; CC Toner ile koyu yeşilimsi.
-5. **Hasar** (solid): Fractal Noise sert kontrast + negatif parlaklık, dikey ölçek wiggle → Extract siyahları atar → ikinci Fractal Noise Hard Light → CC Toner yeşil.
-6. **Toz** (solid): lekeli Fractal Noise ters, alpha = luminance (Shift Channels), Noise %100 + Unsharp + hafif Gaussian.
+2. **Grain** — *test düzeltmesi:* ayar katmanında Gaussian 6 + Unsharp 300 **tüm görüntüyü** yumuşatıp hale yapar (yazı kenarlarında belirgin). Doğrusu: **%50 gri solid, Overlay, Opacity %35**: Noise %60 (Use Color Noise kapalı) → Gaussian 2 → Unsharp Mask (Amount 300, Radius 3) → tane "keskin topak" olur, görüntü bozulmaz.
+3. **Çizikler** (solid, Multiply): Fractal Noise Invert açık, Contrast 400, **Brightness +150** (Invert sonra uygulandığı için pozitif → beyaz zeminde ince koyu çizgi), Uniform Scaling kapalı, Scale Width 8, Height 2000, Offset Turbulence `[value[0]+time*300, value[1]]`, Random Seed `Math.floor(time*6)`; Turbulent Displace Amount 8, Size 200, Evolution `wiggle(2,90)`. *Testte doğru göründü.*
+4. **Lekeler** (solid, Multiply) — *test düzeltmesi:* "Dynamic + ters + çok yüksek kontrast" kareyi neredeyse siyaha boğdu. Çalışan: **Basic**, Invert kapalı, Contrast 500, Brightness 200, Scale 70, Complexity 3, Random Seed `Math.floor(time*25)` → beyaz zeminde seyrek koyu lekeler; CC Toner (Midtones 0.15/0.2/0.1, Shadows 0.05/0.08/0.03) koyu yeşilimsi.
+5. **Hasar** (solid, Opacity %60): Fractal Noise Contrast 300, **Brightness −120** (−60 karenin üçte birini kapladı), Uniform kapalı, Scale Width 300, Height `200+wiggle(3,60)-value`, Random Seed `Math.floor(time*25)` → Extract (Black Point 40, Black Softness 20) → CC Toner yeşil. İkinci Fractal Noise (Hard Light) testte eklenmedi.
+6. **Toz** (solid, Multiply): Basic, Invert açık, Contrast 400, Brightness −150, Scale 30, Random Seed `Math.floor(time*25)` → Shift Channels (Alpha ← Luminance). *Testte doğru göründü* (koyu toz). Beyaz toz istiyorsan Invert'i kapat, Screen kullan.
 7. **Titreme** (ayar): Exposure'da küçük `wiggle`.
 8. **Renk** (ayar): Glow (Screen, Threshold %50, çok büyük Radius ~500, Intensity ~0.2 → genel hale), Channel Mixer (mavi kanala yeşil karışımı), Lumetri Look "Cinespace 2383" (film baskı LUT'u), CC Vignette, Levels ile siyah çıkışını kaldır / beyazı düşür (soluk baskı).
 9. **Işık sızması** (solid, Screen): iki büyük ölçekli Fractal Noise `time` ile, CC Toner pentaton palet (sıcak turuncu-kırmızı), orta tonlar wiggle'lı.
+- *Test düzeltmesi (4 Ara 2026):* tam kare Fractal Noise'lu ışık sızması, varsayılan kontrastla bütün kareyi kaldırıp pembeye boyuyor. Çalışan: Fractal Noise Scale 900, Complexity 2, **Contrast 200, Brightness −60** (çoğu siyah → Screen'de etkisiz, yalnız birkaç sıcak leke kalır), Evolution `time*40`, Screen **%30**. Renk katmanı (8) tek başına sorunsuz; birlikte kullanınca Glow Intensity **0.1** (0.2 siyahları griye kaldırıyor). Lekeler (4) Opacity %70. Lumetri Look script ile eklenmedi (Look seçimi panelden). Tam yığın render edildi: `EFEKT_TEST/T51_FILM_HASARI.mp4`. Gate weave (`[wiggle(12,1.5)[0], wiggle(2,3)[1]]`, Transform Scale 101.5) kare başına ~1–2 px kayıyor, titreme (Exposure `wiggle(12,0.08)`) ±0.08 stop: ikisi de ölçüldü, değiştirmeye gerek yok. 16-bit comp, 1080p 5 sn render ≈ 20 sn.
 - Neden işe yarıyor: her kusur ayrı katmanda → yoğunluğu tek tek ayarlanır; seed/time animasyonu her kareyi farklı yapar, tekrar eden doku hissi olmaz.
 
 ### 5.2 CC Time Blend FX — "AE'nin gizli efekti"
