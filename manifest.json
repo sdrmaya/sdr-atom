@@ -2,7 +2,7 @@
   "manifest_version": "0.2",
   "name": "sdr-atom",
   "display_name": "SDR Atom — After Effects",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Claude, After Effects projeni okur, düzenler, kareleri görür ve checkpoint alır.",
   "long_description": "Serdar Özen için yerel After Effects köprüsü. ExtendScript ile layer, keyframe, easing, expression, rig ve render kuyruğu işleri; önizleme karesi; checkpoint; kayıtlı snippet (skill) kütüphanesi. Yalnızca macOS. v0.2: gömülü efekt atlası (277 efekt) ve canlı efekt okuma, denenmiş tarifler (TARIFLER.md), arka planda render (undo grubu yok, zaman aşımı yok), açık uyarı penceresi tespiti.",
   "author": {
