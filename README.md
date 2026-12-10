@@ -31,7 +31,31 @@ Example prompts: *"Make 'SDR' come in letter by letter from below, then slam 'AT
    - **Claude Desktop:** download `sdr-atom.mcpb` from Releases and double-click it → Install.
    - **Claude Code:** `claude mcp add sdr-atom -- node /path/to/server/index.js`
    - **Codex:** `codex mcp add sdr-atom -- node /path/to/server/index.js`
+   - **Gemini CLI:** see below.
 3. On first use macOS asks whether the app may control After Effects — allow it (System Settings → Privacy & Security → Automation).
+
+### Gemini CLI
+
+The `.mcpb` file is for Claude Desktop only; Gemini CLI runs the server straight from the repo. The Gemini web/mobile app cannot run local MCP servers.
+
+1. Install [Node.js](https://nodejs.org) (the server has no npm dependencies).
+2. Download this repo (**Code → Download ZIP**) and unzip it somewhere permanent.
+3. Add the server:
+   ```bash
+   gemini mcp add sdr-atom node /path/to/sdr-atom/server/index.js
+   ```
+   or add it to `~/.gemini/settings.json` by hand:
+   ```json
+   {
+     "mcpServers": {
+       "sdr-atom": { "command": "node", "args": ["/path/to/sdr-atom/server/index.js"] }
+     }
+   }
+   ```
+4. Start `gemini` and run `/mcp` — the `ae_*` tools should be listed. Ask it to call `ae_status` with After Effects open.
+5. macOS will ask whether your terminal may control After Effects — allow it.
+
+Notes: tested with Claude, not yet with Gemini. The tools work in any MCP client, but the Claude skill (`sdr-ae-craft`) is not read by Gemini; point it at `ae_recipes` and `knowledge/EFEKT_KULLANIM_REHBERI.md` instead. Long renders are fine (`ae_render` returns at once); if another call times out, raise `toolExecutionTimeout` in Gemini CLI's settings.
 
 ## How it works
 
