@@ -1,0 +1,6 @@
+{
+  "name": "viewer_wireframe_kapat",
+  "description": "Comp görüntüleyicisi durunca siyah/tel kafes (Wireframe) gösteriyorsa düzeltir: comp'u açar, o viewer'ın Fast Previews ayarını Off yapar. ARGS.comp = comp adı (yoksa aktif comp).",
+  "code": "var c=null;if(ARGS&&ARGS.comp){for(var i=1;i<=app.project.numItems;i++){var x=app.project.item(i);if(x instanceof CompItem&&x.name==ARGS.comp){c=x;break;}}}else{c=app.project.activeItem;}\nif(!(c instanceof CompItem))return \"comp yok\";var v=c.openInViewer();var b=v.views[0].options.fastPreview;v.views[0].options.fastPreview=FastPreviewType.FP_OFF;v.fastPreview=FastPreviewType.FP_OFF;c.time=c.time;return c.name+\" fastPreview \"+b+\" -> \"+v.views[0].options.fastPreview;",
+  "updated": "2026-11-30T21:38:19.597Z"
+}

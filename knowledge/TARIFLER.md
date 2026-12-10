@@ -140,3 +140,23 @@ Denendi: Koç 100, AE 26.5, 3 Aralık 2026.
 - Altın: Fill [1, 0.76, 0.36], Diffuse 75, Specular 95, Shininess 85, Metal 100, env %90. Krom: Fill [0.85, 0.87, 0.9], Diffuse 40, Specular 100, Shininess 95, Metal 100, env %90.
 - `TextDocument.allCaps` salt okunur (setValue hatası).
 - **Gerçek HDRI (Poly Haven `studio_small_09_4k.hdr`, CC0):** `importFile` → comp'a katman, `enabled=false`, `envLight.lightSource = layer`. 8 bpc projede de çalışır. Denge: HDRI tek başına aydınlatır → env %70–80, Parallel anahtar %55, kenar %55; metal düz ön yüzler tekdüze görünürse **env light'ı Y'de döndür** (−40→50°, 8 sn) → parlamalar yüzeyde gezer.
+
+## Görüntüleyici durunca siyah / tel kafes (Wireframe) gösteriyor
+
+Denendi: OPET Carya, 1 Aralık 2026, AE 2026. Comp'un kendisi doğru render ediyor (ae_preview_frame çalışıyor) ama görüntüleyici dururken sağ üstte "Wireframe" yazıyor, katmanlar kutu/üçgen olarak görünüyor. Sebep: her viewer'ın kendi Fast Previews ayarı Wireframe'de (`views[0].options.fastPreview` = 8016). `app.activeViewer.fastPreview` tek başına yetmiyor; `views[0].options.fastPreview` de ayarlanmalı. Yeni açılan comp sekmeleri yine Wireframe gelebilir.
+- Çözüm: snippet `viewer_wireframe_kapat` (ARGS.comp). Kod: `var v=comp.openInViewer(); v.views[0].options.fastPreview=FastPreviewType.FP_OFF; v.fastPreview=FastPreviewType.FP_OFF;`
+- FP_OFF=8012, FP_WIREFRAME=8016.
+
+## "unsupported frame size (30148 x 1584)" — geniş comp'ta Glow katmanı büyütüyor
+
+Denendi: OPET Carya, 1 Aralık 2026. 29700 px genişlikteki BG_FLOW içinde 29700×1320'lik bir ön-comp katmanına AE Glow (yarıçap 40 + 180) uygulanınca katman sınırları büyüyüp 30000 px sınırını aşıyor; AE hata verip kareyi çizmiyor. Çözüm: Glow'ları katmandan kaldırıp ön-comp'un (PARTIKUL_TUM) içine, en üste bir adjustment layer'a taşı. Adjustment layer comp sınırının dışına büyümez; görünüm aynı kalır. Kural: 29000 px üstü katmanlara sınırı büyüten efekt (Glow, Blur, Deep Glow) koyma, adjustment layer kullan.
+
+## Enerji / elektrik teli (eş-yükselti yöntemi) — AE 26.5'te test edildi, 4 Ara 2026
+- NOISE_MAP solid (gizli): Fractal Noise Basic, Soft Linear, Contrast 100, Brightness 0, Scale 300, Complexity 4, Evolution `time*200` → Extract (Luminance, Black 126, White 129, Softness 3/3) → Fill beyaz → Turbulent Displace (Amount 30, Size 15, Evolution `time*300`).
+- ENERJI solid (1, 0.85, 0.6), alpha matte = NOISE_MAP, şerit maskesi (dikey feather ~240 px).
+- GLOW_AYAR ayar katmanı üstte: Glow ×2, A&B renk (A 1/0.75/0.35, B 1/0.25/0.02); dar Thr %50 R15 I2, geniş Thr %40 R120 I1. En üstte Glow Thr %75 R10 I0.2.
+- Tuzaklar: Contrast/Brightness tek başına ince tel vermez. Glow'u matte'li katmana koyma (efektler matte'den önce işlenir). Turbulent Displace düz solid'de etkisiz, haritaya koy. Fractal Noise'ta Invert, Contrast/Brightness'tan SONRA uygulanır.
+
+## Light wrap — AE 26.5'te test edildi, 4 Ara 2026
+- Arka plan kopyası en üstte → Set Matte (ön plan Alpha, Invert açık) → Fast Box Blur 8 (Iterations 3, Repeat Edge Pixels kapalı) → Set Matte (ön plan Alpha) → Add %40. 1080p için; blur ≈ kare yüksekliğinin %0,5–1'i.
+- 20 px / %50 nesneyi flu gösterir. Set Matte matte katmanının hareketini izler. Script'te Take Matte From Layer indeksini katmanları taşıdıktan sonra ata.
